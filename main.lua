@@ -13,14 +13,18 @@ function love.load()
             grid[y][x] = 0
         end
     end
+
+    snake = {1,1,1,1}
 end
 
 function love.update(dt)
-
+   if love.keyboard.isDown("space") then
+        table.insert(snake, 5, 1)
+        table.remove(snake, 1)
+   end
 end
 
 function love.draw()
-    shape = {1,1,1,1}
     pixelSize = 20
     gap = pixelSize - 1
 
@@ -37,7 +41,7 @@ function love.draw()
  
     for x=1, 4 do
         love.graphics.setColor(0,1,0)
-        if shape[x] == 1 then
+        if snake[x] == 1 then
             drawplease(x, 1, "fill")
         end
     end
