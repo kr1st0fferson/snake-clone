@@ -16,6 +16,7 @@ function love.load()
 end
 
 function love.update(dt)
+
 end
 
 function love.draw()
@@ -33,6 +34,9 @@ function love.draw()
         
     for x=1, 4 do
         love.graphics.setColor(0,1,0)
-        grid[1][x] = love.graphics.rectangle("fill", (x-1)*pixelSize, (1-1)*pixelSize, gap, gap)
+        
+        if shape[x] == 1 then
+            love.graphics.rectangle("fill", (x-1)*pixelSize, (1-1)*pixelSize, gap, gap)
+        end
     end
 end
