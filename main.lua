@@ -32,6 +32,7 @@ function love.draw()
     end
         
     for x=1, 4 do
-        grid[1][x] = love.graphics.rectangle("fill", (x-1)*pixelSize, (y-1)*pixelSize, gap, gap)
+        love.graphics.setColor(0,1,0)
+        grid[1][x] = love.graphics.rectangle("fill", (x-1)*pixelSize, (1-1)*pixelSize, gap, gap)
     end
 end
