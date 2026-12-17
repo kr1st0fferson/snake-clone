@@ -7,6 +7,7 @@ function love.load()
 
     grid= {}
 
+    -- for initializing a grid
     for y=1, rows do
         grid[y] = {}
         for x=1, cols do
@@ -15,6 +16,7 @@ function love.load()
     end
 
     snake = {1,1,1,1}
+
 end
 
 function love.update(dt)
@@ -29,6 +31,7 @@ function love.draw()
         love.graphics.rectangle(mode, (x-1)*pixelSize, (y-1)*pixelSize, gap, gap)
     end
 
+    -- drawing grid
     for y= 1, rows do
         for x=1, cols do
             love.graphics.setColor(0.2,0.2,0.2)
@@ -36,14 +39,17 @@ function love.draw()
         end
     end
  
-    for x=1, 5 do
+    -- for drawing snake
+    for x=1, 3 do
         love.graphics.setColor(0,1,0)
         if snake[x] == 1 then
             drawplease(x, 1, "fill")
         end
     end
 
-    if love.keyboard.isDown("space") then
+    
+
+    --[[ if love.keyboard.isDown("space") then
         table.insert(snake, 5, 1)
 
         for x=1, 5 do
@@ -52,6 +58,5 @@ function love.draw()
                 drawplease(x, 1, "fill")
             end
         end
-    end
-   
+    end ]]
 end
