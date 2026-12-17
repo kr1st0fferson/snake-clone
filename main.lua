@@ -40,7 +40,7 @@ function love.draw()
     end
  
     -- for drawing snake
-    for index, segment in ipairs(snake) do
+    for segmentIndex, segment in ipairs(snake) do
         love.graphics.setColor(0,1,0)
         if snake[segment] == 1 then
             drawplease(segment, 1, "fill")
