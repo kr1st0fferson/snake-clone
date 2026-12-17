@@ -24,11 +24,14 @@ function love.load()
 end
 
 function love.update(dt)
+    if love.keyboard.isDown("up") then
+        table.insert(snake, 1)
+   end
 end
 
 function love.draw()
-    pixelSize = 20
-    gap = pixelSize - 1
+    pixelSize = 20          -- size of 1 block
+    gap = pixelSize - 1     -- gap between each block
 
     function drawplease(x, y, mode)
         love.graphics.rectangle(mode, (x-1)*pixelSize, (y-1)*pixelSize, gap, gap)
