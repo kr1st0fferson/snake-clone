@@ -24,19 +24,21 @@ function love.draw()
     pixelSize = 20
     gap = pixelSize - 1
 
+    function drawplease(x, y, mode)
+        love.graphics.rectangle(mode, (x-1)*pixelSize, (y-1)*pixelSize, gap, gap)
+    end
 
     for y= 1, rows do
         for x=1, cols do
             love.graphics.setColor(0.2,0.2,0.2)
-            love.graphics.rectangle("line", (x-1)*pixelSize, (y-1)*pixelSize, gap, gap)
+            drawplease(x, y, "line")
         end
     end
-        
+ 
     for x=1, 4 do
         love.graphics.setColor(0,1,0)
-        
         if shape[x] == 1 then
-            love.graphics.rectangle("fill", (x-1)*pixelSize, (1-1)*pixelSize, gap, gap)
+            drawplease(x, 1, "fill")
         end
     end
 end
