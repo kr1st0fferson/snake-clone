@@ -15,8 +15,12 @@ function love.load()
         end
     end
 
-    snake = {1,1,1,1}
-
+    snake = {
+        {1},
+        {1},
+        {1},
+        {1}
+    }
 end
 
 function love.update(dt)
@@ -38,13 +42,11 @@ function love.draw()
             drawplease(x, y, "line")
         end
     end
- 
+
     -- for drawing snake
-    for segmentIndex, segment in ipairs(snake) do
+    for i, segment in ipairs(snake) do
         love.graphics.setColor(0,1,0)
-        if snake[segment] == 1 then
-            drawplease(segment, 1, "fill")
-        end
+        drawplease(i, 1, "fill")
     end
 
     
