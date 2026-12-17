@@ -19,12 +19,11 @@ function love.load()
         {1},
         {1},
         {1},
-        {1}
+        {1},
     }
 end
 
 function love.update(dt)
-   
 end
 
 function love.draw()
@@ -48,17 +47,4 @@ function love.draw()
         love.graphics.setColor(0,1,0)
         drawplease(i, 1, "fill")
     end
-
-    
-
-    --[[ if love.keyboard.isDown("space") then
-        table.insert(snake, 5, 1)
-
-        for x=1, 5 do
-        love.graphics.setColor(0,1,0)
-            if snake[x] == 1 then
-                drawplease(x, 1, "fill")
-            end
-        end
-    end ]]
 end
