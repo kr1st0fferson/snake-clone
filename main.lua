@@ -15,23 +15,16 @@ function love.load()
         end
     end
 
-    snake = {}
-    snake.shape = {
-        {0},
-        {0},
-        {1},
-        {1},
-        {1},
-        {1},
+    shape = {
+        {x = 10, y = 7},
+        {x = 11, y = 7},
+        {x = 12, y = 7},
+        {x = 13, y = 7},
     }
-    snake.pos = {10,10}
-    snake.length = 4
+
 end
 
 function love.update(dt)
-   --[[  if love.keyboard.isDown("up") then
-        table.insert(snake.shape)
-   end ]]
 end
 
 function love.draw()
@@ -51,11 +44,9 @@ function love.draw()
     end
 
     -- for drawing snake
-    for i, segment in ipairs(snake.shape) do
-        if snake.shape[i][1] == 1 then
-            love.graphics.setColor(0,1,0)
-            drawplease(i, 10, "fill")
-        end
+    for i, segment in ipairs(shape) do
+        love.graphics.setColor(0,1,0)
+        drawplease(segment.x, segment.y, "fill")
     end
 
 end
