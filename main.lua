@@ -26,12 +26,21 @@ function love.load()
     speed = 0.2
     timer = 0
 
+    -- temporary (start)
+
     function moveUP()
         table.remove(shape, 4)
         table.insert(shape, 1, {x = 10, y = 6})
+        table.insert(shape, 1, {x = 10, y = 5})
+        table.remove(shape,5)
+        table.insert(shape, 1, {x = 10, y = 4})
+        table.remove(shape, 5)
     end
 
-   moveUP()
+
+    moveUP()
+    -- temporary (end)
+
 end
 
 function love.update(dt)
@@ -47,6 +56,8 @@ function love.update(dt)
             segment.x = segment.x - speed
         end
     end
+
+
  
 end
 
