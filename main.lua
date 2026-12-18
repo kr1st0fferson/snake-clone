@@ -26,30 +26,18 @@ function love.load()
     speed = 0.2
     timer = 0
 
-    -- temporary (start)
-
-    function moveUP()
-        table.remove(shape, 4)
-        table.insert(shape, 1, {x = 10, y = 6})
-        table.insert(shape, 1, {x = 10, y = 5})
-        table.remove(shape,5)
-        table.insert(shape, 1, {x = 10, y = 4})
-        table.remove(shape, 5)
-    end
-
-
-    moveUP()
-    -- temporary (end)
 
 end
 
 function love.update(dt)
+    nextYposition = shape[1].y
+    nextXposition = shape[1].x
 
     if love.keyboard.isDown("right") then
-        for i, segment in ipairs(shape) do
-            segment.x = segment.x + speed
-        end
+        nextXposition = nextXposition + speed
     end
+
+    table.insert(shape, 1, {x= nextXposition, y = nextYposition})
 
     if love.keyboard.isDown("left") then
         for i, segment in ipairs(shape) do
