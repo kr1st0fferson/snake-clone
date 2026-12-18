@@ -38,6 +38,14 @@ function love.update(dt)
             segment.x = segment.x - speed
         end
     end
+
+    if love.keyboard.isDown("up") then
+        table.insert(shape, shape[1].y, )
+    end
+
+    if love.keyboard.isDown("down") then
+        shape[1].y = shape[1].y + speed
+    end
 end
 
 function love.draw()
