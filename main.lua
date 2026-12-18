@@ -24,9 +24,12 @@ function love.load()
     }
 
     speed = 0.2
+    timer = 0
 end
 
 function love.update(dt)
+    
+
     if love.keyboard.isDown("right") then
         for i, segment in ipairs(shape) do
             segment.x = segment.x + speed
@@ -39,8 +42,15 @@ function love.update(dt)
         end
     end
 
+    check = false
     if love.keyboard.isDown("up") then
-        table.insert(shape, shape[1].y, )
+        if check == false then
+            table.remove(shape, 4)
+            check = true
+        end
+        if check == true then
+            table.insert(shape, 1, {x = 10, y = 6})
+        end
     end
 
     if love.keyboard.isDown("down") then
