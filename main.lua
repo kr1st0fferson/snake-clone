@@ -15,6 +15,7 @@ function love.load()
         end
     end
 
+    -- array, represents the position of each block that makes up the snake
     shape = {
         {x = 10, y = 7},
         {x = 11, y = 7},
@@ -25,6 +26,11 @@ function love.load()
 end
 
 function love.update(dt)
+    if love.keyboard.isDown("right") then
+        for i, segment in ipairs(shape) do
+            segment.x = segment.x + 1
+        end
+    end
 end
 
 function love.draw()
