@@ -26,16 +26,20 @@ function love.load()
     speed = 0.2
     timer = 0
 
-
+    timer = 0
 end
 
 function love.update(dt)
-
-    if love.keyboard.isDown("right") then
+    timer = timer + dt
+    if timer >= 0.15 then
+        timer = 0
+        
         for i, segment in ipairs(shape) do
-            segment.x = segment.x + speed
+            segment.x = segment.x + 1
         end
     end
+
+    
 
     if love.keyboard.isDown("left") then
         for i, segment in ipairs(shape) do
@@ -52,6 +56,9 @@ function love.update(dt)
             nextPosX = nextPosX - 1
         end
     end
+
+    
+    
 end
 
 function love.draw()
@@ -75,6 +82,5 @@ function love.draw()
         love.graphics.setColor(0,1,0)
         drawplease(segment.x, segment.y, "fill")
     end
-
 end
 
