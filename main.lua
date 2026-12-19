@@ -24,7 +24,7 @@ function love.load()
     }
 
     timer = 0
-    nextDirection = ''
+    nextDirection = 'right'
 end
 
 function love.update(dt)
@@ -34,19 +34,24 @@ function love.update(dt)
         timer = 0
 
         -- snake will continuously move right until off screen.
-        for i, segment in ipairs(shape) do
-            segment.x = segment.x + 1
-
-            if love.keyboard.isDown("up") then
-                nextDirection = 'up'
-                segment.x = segment.x-1
-                table.insert(shape, 1, {x = segment.x, y = segment.y - 1})
-                table.remove(shape, 4)
+        if nextDirection == 'right' then
+            for i, segment in ipairs(shape) do
+                segment.x = segment.x + 1
             end
         end
+        
 
+        if love.keyboard.isDown("up") then
+            nextDirection = 'up'
+        end
     end
+        
 end
+
+--[[ table.remove(shape, 4)
+segment.x = segment.x-1
+table.insert(shape, 1, {x = segment.x, y = segment.y - 1}) ]]
+
 
 function love.draw()
     pixelSize = 20          -- size of 1 block
