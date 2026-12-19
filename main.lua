@@ -33,7 +33,7 @@ function love.update(dt)
     if timer >= 0.15 then
         timer = 0
 
-        -- snake will continuously move right until off screen.
+        -- snake will continuously move right until off screen/direction changes.
         if nextDirection == 'right' then
             for i, segment in ipairs(shape) do
                 segment.x = segment.x + 1
