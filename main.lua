@@ -30,6 +30,8 @@ function love.load()
 end
 
 function love.update(dt)
+    -- snake will continuously move right until off screen.
+    -- snake moves every 0.15 seconds.
     timer = timer + dt
     if timer >= 0.15 then
         timer = 0
