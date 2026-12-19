@@ -36,9 +36,15 @@ function love.update(dt)
     value = shape[1].x
     -- snake will face up
     if love.keyboard.isDown("up") then
-        table.remove(shape, 4)
-        table.insert(shape, 1, {x = value, y = shape[1].y - 1})
-        love.timer.sleep(0.09)
+        local timer2 = 0
+        timer2 = timer2 + dt
+        
+        if timer2 >= 0.15 then
+            timer2 = 0
+            table.remove(shape, 4)
+            table.insert(shape, 1, {x = value, y = shape[1].y - 1})
+        end
+
         nextDirection = ''
     end
 
