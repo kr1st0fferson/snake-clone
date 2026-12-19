@@ -30,14 +30,13 @@ function love.load()
 end
 
 function love.update(dt)
-    nextYposition = shape[1].y
-    nextXposition = shape[1].x
+    
 
     if love.keyboard.isDown("right") then
-        nextXposition = nextXposition + speed
+        for i, segment in ipairs(shape) do
+            segment.x = segment.x + speed
+        end
     end
-
-    table.insert(shape, 1, {x= nextXposition, y = nextYposition})
 
     if love.keyboard.isDown("left") then
         for i, segment in ipairs(shape) do
