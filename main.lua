@@ -17,10 +17,10 @@ function love.load()
 
     -- array, represents the position of each block that makes up the snake
     shape = {
-        {x = 10, y = 20},
-        {x = 11, y = 20},
-        {x = 12, y = 20},
-        {x = 13, y = 20},
+        {x = 20, y = 20},
+        {x = 21, y = 20},
+        {x = 22, y = 20},
+        {x = 23, y = 20},
     }
 
     timer = 0
@@ -33,10 +33,21 @@ function love.update(dt)
         nextDirection = 'left'
     end
 
+    value = shape[1].x
+    -- snake will face up
+    if love.keyboard.isDown("up") then
+        table.remove(shape, 4)
+        table.insert(shape, 1, {x = value, y = shape[1].y - 1})
+        love.timer.sleep(0.09)
+        nextDirection = ''
+    end
+
     -- snake moves every 0.15 seconds.
     timer = timer + dt
     if timer >= 1 then
         timer = 0
+
+        
 
         -- snake will continuously move right until off screen/direction changes.
         if nextDirection == 'left' then
@@ -50,17 +61,6 @@ function love.update(dt)
                 segment.y = segment.y - 1
             end
         end
-
-        -- snake will face up
-        if love.keyboard.isDown("up") then
-            nextDirection = 'up'
-            for i, segment in ipairs(shape) do
-                love.timer.sleep(1)
-                value = shape[1].x
-                table.remove(shape, 4)
-                table.insert(shape, 1, {x = value, y = shape[1].y - 1})
-            end
-        end
     end
 
     if love.keyboard.isDown("space") then
@@ -68,9 +68,6 @@ function love.update(dt)
     end
 
 end
-
-
-
 
 function love.draw()
     pixelSize = 20          -- size of 1 block
