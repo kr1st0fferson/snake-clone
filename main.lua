@@ -30,7 +30,6 @@ function love.load()
 end
 
 function love.update(dt)
-    
 
     if love.keyboard.isDown("right") then
         for i, segment in ipairs(shape) do
@@ -45,7 +44,14 @@ function love.update(dt)
     end
 
 
- 
+    if love.keyboard.isDown("up") then
+        for i, segment in ipairs(shape) do
+            nextPosY = segment.y
+            nextPosX = segment.x
+            nextPosY = nextPosY - 1
+            nextPosX = nextPosX - 1
+        end
+    end
 end
 
 function love.draw()
@@ -71,3 +77,4 @@ function love.draw()
     end
 
 end
+
