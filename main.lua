@@ -23,9 +23,6 @@ function love.load()
         {x = 13, y = 7},
     }
 
-    speed = 0.2
-    timer = 0
-
     timer = 0
 end
 
@@ -39,26 +36,21 @@ function love.update(dt)
         for i, segment in ipairs(shape) do
             segment.x = segment.x + 1
         end
+
+        if love.keyboard.isDown("up") then
+            for i, segment in ipairs(shape) do
+                nextPosY = segment.y
+                nextPosY = nextPosY - 1
+                shape[i].y = nextPosY
+            end
+         end
+
     end
+
+
+
 
     
-
-    if love.keyboard.isDown("left") then
-        for i, segment in ipairs(shape) do
-            segment.x = segment.x - speed
-        end
-    end
-
-
-    if love.keyboard.isDown("up") then
-        for i, segment in ipairs(shape) do
-            nextPosY = segment.y
-            nextPosX = segment.x
-            nextPosY = nextPosY - 1
-            nextPosX = nextPosX - 1
-        end
-    end
-
     
     
 end
