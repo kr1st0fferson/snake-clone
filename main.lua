@@ -30,7 +30,7 @@ end
 function love.update(dt)
     -- snake moves every 0.15 seconds.
     timer = timer + dt
-    if timer >= 0.15 then
+    if timer >= 1 then
         timer = 0
 
         -- snake will continuously move right until off screen/direction changes.
@@ -39,18 +39,17 @@ function love.update(dt)
                 segment.x = segment.x + 1
             end
         end
-        
-
-        if love.keyboard.isDown("up") then
-            nextDirection = 'up'
-        end
     end
-        
+
+    -- snake will face up
+    if love.keyboard.isDown("up") then
+        value = shape[1].x
+        table.remove(shape, 4)
+        table.insert(shape, 1, {x = value, y = shape[1].y - 1})
+    end
 end
 
---[[ table.remove(shape, 4)
-segment.x = segment.x-1
-table.insert(shape, 1, {x = segment.x, y = segment.y - 1}) ]]
+
 
 
 function love.draw()
