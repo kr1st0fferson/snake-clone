@@ -39,12 +39,11 @@ function love.update(dt)
 
             if love.keyboard.isDown("up") then
                 nextDirection = 'up'
-                table.remove(shape, 4)
+                segment.x = segment.x-1
                 table.insert(shape, 1, {x = segment.x, y = segment.y - 1})
+                table.remove(shape, 4)
             end
         end
-
-        
 
     end
 end
