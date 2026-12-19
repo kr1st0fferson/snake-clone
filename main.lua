@@ -36,19 +36,15 @@ function love.update(dt)
         -- snake will continuously move right until off screen.
         for i, segment in ipairs(shape) do
             segment.x = segment.x + 1
+
+            if love.keyboard.isDown("up") then
+                nextDirection = 'up'
+                table.remove(shape, 4)
+                table.insert(shape, 1, {x = segment.x, y = segment.y - 1})
+            end
         end
 
-        if love.keyboard.isDown("up") then
-            nextDirection = 'up'
-        end
-
-        if love.keyboard.isDown("left") then
-            nextDirection = 'left'
-        end
-
-        if love.keyboard.isDown("down") then
-            nextDirection = 'down'
-        end
+        
 
     end
 end
