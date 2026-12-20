@@ -28,30 +28,29 @@ function love.load()
     }
 
     timer = 0
-    nextDirection = ''
+    Direction = ''
 end
 
 function love.update(dt)
 
+    -- sets direction based on the key pressed
     function love.keypressed(key)
         if key == "right" then
-            nextDirection = 'right'
+            Direction = 'right'
         end
 
         if key == "left" then
-            nextDirection = 'left'
+            Direction = 'left'
         end
 
         if key == "up" then
-            nextDirection = 'up'
+            Direction = 'up'
         end
 
         if key == "down" then
-            nextDirection = 'down'
+            Direction = 'down'
         end
     end
-
-    print(nextDirection)
 
     -- snake moves every 0.15 seconds.
     timer = timer + dt
@@ -59,21 +58,9 @@ function love.update(dt)
         timer = 0
 
         
-
-        -- snake will continuously move right until off screen/direction changes.
-        if nextDirection == 'left' then
-            for i, segment in ipairs(shape) do
-                segment.x = segment.x - 1
-            end
-        end
-
-        if nextDirection == 'up' then
-            for i, segment in ipairs(shape) do
-                segment.y = segment.y - 1
-            end
-        end
     end
 
+    -- resets
     if love.keyboard.isDown("space") then
         love.load()
     end
