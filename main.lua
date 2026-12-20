@@ -37,6 +37,7 @@ function love.load()
     timer = 0
     Direction = ''
     score = 0
+    speed = 1
 end
 
 function love.update(dt)
@@ -68,8 +69,10 @@ function love.update(dt)
         local nextYposition = snake[1].y
         local nextXposition = snake[1].x
 
+        
+
         if Direction == "left" then
-            nextXposition = nextXposition - 1
+            nextXposition = nextXposition - speed
 
             -- if snakes head goes off screen
             if nextXposition < 0 then
@@ -78,7 +81,7 @@ function love.update(dt)
         end
 
         if Direction == "right" then
-            nextXposition = nextXposition + 1
+            nextXposition = nextXposition + speed
 
             if nextXposition > cols then
                 nextXposition = 1
@@ -86,7 +89,7 @@ function love.update(dt)
         end
 
         if Direction == "up" then
-            nextYposition = nextYposition - 1
+            nextYposition = nextYposition - speed
 
             if nextYposition < 0 then
                 nextYposition = rows
@@ -94,7 +97,7 @@ function love.update(dt)
         end
 
         if Direction == "down" then
-            nextYposition = nextYposition + 1
+            nextYposition = nextYposition + speed
 
             if nextYposition > rows then
                 nextYposition = 1
@@ -103,16 +106,6 @@ function love.update(dt)
 
        table.insert(snake, 1, {x = nextXposition, y = nextYposition})
        table.remove(snake)
-
-       for i, segment in ipairs(snake) do
-
-            if --[[ i ~= #segment ]]
-             nextXposition ==  segment.x
-            and nextYposition == segment.y 
-            then
-                love.load()
-            end
-       end
 
        -- if snake's head and the apple meet, changes the coordinates of the apple
        if nextXposition == apple[1].x 
@@ -123,12 +116,13 @@ function love.update(dt)
             print(apple[1].x)
             print(apple[1].y)
 
+            speed = speed + 0.005
+            
             score = score + 1
 
             -- increases size of the snake
             table.insert(snake, 1, {x= nextXposition, y= nextYposition})
        end
-
     end
 
     -- resets
@@ -136,6 +130,7 @@ function love.update(dt)
         love.load()
     end
 
+    
 end
 
 function love.draw()
@@ -149,8 +144,8 @@ function love.draw()
     -- drawing grid
     for y= 1, rows do
         for x=1, cols do
-            love.graphics.setColor(0.2,0.2,0.2) -- black
-            drawplease(x, y, "line")
+            love.graphics.setColor(0,0,0) -- black
+            drawplease(x, y, "fill")
         end
     end
 
