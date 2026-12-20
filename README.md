@@ -1,6 +1,6 @@
-## Snake Clone made using LÒVE
+# Snake Clone made using LÒVE
 
-# Intro:
+## Intro:
 
 hi!! welcome to week 9 of coding 10 hours every week lol. 
 this week, i made a snake clone!! 
@@ -10,7 +10,7 @@ this week went pretty smoothly actually. coding felt a little less scary, even t
 
 im glad i made it this far!! 9 weeks of coding is a lot of work, and i didnt think i was capable of doing this. 
 
-# How the game works:
+## How the game works:
 
 + use the arrow keys to move the snake.
 + eating the apple increases your score by 1. 
@@ -29,7 +29,7 @@ if your MacOS doesnt run the game, you know what to do boys:
 3. click the lock to make changes
 4. allow the game to run anyway. 
 
-# How i did it:
+## How i did it:
 
 this week, i made freaking diagrams for everything. 
 
