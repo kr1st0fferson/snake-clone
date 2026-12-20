@@ -3,9 +3,11 @@ if os.getenv("LOCAL_LUA_DEBUGGER_VSCODE") == "1" then
 end
 
 function love.load()
+    -- screen width and height
     winWidth = 500
     winHeight = 500
 
+    -- number of rows and columns on the screen
     rows = 25
     cols = 25
 
@@ -69,6 +71,7 @@ function love.update(dt)
         if Direction == "left" then
             nextXposition = nextXposition - 1
 
+            -- if snakes head goes off screen
             if nextXposition < 0 then
                 nextXposition = cols
             end
