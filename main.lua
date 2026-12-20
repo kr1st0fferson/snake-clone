@@ -35,8 +35,6 @@ function love.load()
     timer = 0
     Direction = ''
     score = 0
-
-
 end
 
 function love.update(dt)
@@ -71,7 +69,7 @@ function love.update(dt)
         if Direction == "left" then
             nextXposition = nextXposition - 1
 
-            if nextXposition + pixelSize < 0 then
+            if nextXposition < 0 then
                 nextXposition = cols
             end
         end
@@ -79,16 +77,15 @@ function love.update(dt)
         if Direction == "right" then
             nextXposition = nextXposition + 1
 
-            if nextXposition + pixelSize > cols then
+            if nextXposition > cols then
                 nextXposition = 1
             end
         end
 
-        
         if Direction == "up" then
             nextYposition = nextYposition - 1
 
-            if nextYposition + pixelSize < 0 then
+            if nextYposition < 0 then
                 nextYposition = rows
             end
         end
@@ -96,7 +93,7 @@ function love.update(dt)
         if Direction == "down" then
             nextYposition = nextYposition + 1
 
-            if nextYposition + pixelSize > rows then
+            if nextYposition > rows then
                 nextYposition = 1
             end
         end
@@ -114,9 +111,10 @@ function love.update(dt)
             print(apple[1].y)
 
             score = score + 1
+
+            table.insert(snake, 1, {x= nextXposition, y= nextYposition})
        end
 
-       
     end
 
     -- resets
@@ -124,7 +122,6 @@ function love.update(dt)
         love.load()
     end
 
-    
 end
 
 function love.draw()
