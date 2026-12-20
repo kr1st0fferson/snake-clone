@@ -34,6 +34,7 @@ function love.load()
 
     timer = 0
     Direction = ''
+    score = 0
 
 
 end
@@ -86,6 +87,7 @@ function love.update(dt)
        table.insert(snake, 1, {x = nextXposition, y = nextYposition})
        table.remove(snake)
 
+       -- if snake's head and the apple meet, changes the coordinates of the apple
        if nextXposition == apple[1].x 
        and nextYposition == apple[1].y then
             apple[1].x = love.math.random(1, 25)
@@ -93,6 +95,8 @@ function love.update(dt)
 
             print(apple[1].x)
             print(apple[1].y)
+
+            score = score + 1
        end
     end
 
@@ -130,5 +134,7 @@ function love.draw()
     love.graphics.setColor(1,0,0)   -- red
     drawplease(apple[1].x, apple[1].y, "fill")
 
-    
+    -- prints the score
+    love.graphics.setColor(1,1,1)   -- white
+    love.graphics.printf(score, 20, 1, winWidth/2, "left")
 end
