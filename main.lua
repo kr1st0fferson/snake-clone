@@ -28,7 +28,7 @@ function love.load()
     }
 
     timer = 0
-    Direction = 'left'
+    Direction = ''
 end
 
 function love.update(dt)
@@ -100,15 +100,18 @@ function love.draw()
     -- drawing grid
     for y= 1, rows do
         for x=1, cols do
-            love.graphics.setColor(0.2,0.2,0.2)
+            love.graphics.setColor(0.2,0.2,0.2) -- grey
             drawplease(x, y, "line")
         end
     end
 
     -- for drawing snake
     for i, segment in ipairs(snake) do
-        love.graphics.setColor(0,1,0)
+        love.graphics.setColor(0,1,0)  -- green
         drawplease(segment.x, segment.y, "fill")
     end
+
+    love.graphics.setColor(1,0,0)   -- red
+    drawplease(10, 10, "fill")
 end
 
