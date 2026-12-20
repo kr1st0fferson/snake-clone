@@ -70,12 +70,16 @@ function love.update(dt)
 
         if Direction == "left" then
             nextXposition = nextXposition - 1
+
+            if nextXposition + pixelSize < 0 then
+                nextXposition = cols
+            end
         end
 
         if Direction == "right" then
             nextXposition = nextXposition + 1
 
-            if nextXposition > cols then
+            if nextXposition + pixelSize > cols then
                 nextXposition = 1
             end
         end
@@ -83,10 +87,18 @@ function love.update(dt)
         
         if Direction == "up" then
             nextYposition = nextYposition - 1
+
+            if nextYposition + pixelSize < 0 then
+                nextYposition = rows
+            end
         end
 
         if Direction == "down" then
             nextYposition = nextYposition + 1
+
+            if nextYposition + pixelSize > rows then
+                nextYposition = 1
+            end
         end
 
        table.insert(snake, 1, {x = nextXposition, y = nextYposition})
