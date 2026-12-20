@@ -28,7 +28,7 @@ function love.load()
     }
 
     timer = 0
-    Direction = ''
+    Direction = 'left'
 end
 
 function love.update(dt)
@@ -56,7 +56,7 @@ function love.update(dt)
 
     -- snake moves every 0.15 seconds.
     timer = timer + dt
-    if timer >= 1 then
+    if timer >= 0.15 then
         timer = 0
 
         local nextYposition = shape[1].y
@@ -66,7 +66,20 @@ function love.update(dt)
             nextXposition = nextXposition - 1
         end
 
-        shape[1].x = nextXposition
+        if Direction == "right" then
+            nextXposition = nextXposition + 1
+        end
+
+        if Direction == "up" then
+            nextYposition = nextYposition - 1
+        end
+
+        if Direction == "down" then
+            nextYposition = nextYposition + 1
+        end
+
+       table.insert(shape, 1, {x = nextXposition, y = nextYposition})
+       table.remove(shape)
     end
 
     -- resets
