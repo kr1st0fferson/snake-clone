@@ -74,12 +74,13 @@ function love.update(dt)
 
         if Direction == "right" then
             nextXposition = nextXposition + 1
+
+            if nextXposition > cols then
+                nextXposition = 1
+            end
         end
 
-        if nextXposition > cols then
-            nextXposition = 0
-       end
-
+        
         if Direction == "up" then
             nextYposition = nextYposition - 1
         end
