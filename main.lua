@@ -44,19 +44,23 @@ function love.update(dt)
 
     -- sets direction based on the key pressed
     function love.keypressed(key)
-        if key == "right" then
+        if key == "right" and
+        Direction ~= "left" then
             Direction = 'right'
         end
 
-        if key == "left" then
+        if key == "left" 
+        and Direction ~= "right" then
             Direction = 'left'
         end
 
-        if key == "up" then
+        if key == "up" 
+        and Direction ~= "down" then
             Direction = 'up'
         end
 
-        if key == "down" then
+        if key == "down" 
+        and Direction ~= "up" then
             Direction = 'down'
         end
     end
@@ -68,8 +72,6 @@ function love.update(dt)
 
         local nextYposition = snake[1].y
         local nextXposition = snake[1].x
-
-        
 
         if Direction == "left" then
             nextXposition = nextXposition - speed
@@ -116,8 +118,6 @@ function love.update(dt)
             print(apple[1].x)
             print(apple[1].y)
 
-            speed = speed + 0.005
-            
             score = score + 1
 
             -- increases size of the snake
