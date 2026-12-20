@@ -52,4 +52,4 @@ if your MacOS doesnt run the game, you know what to do boys:
 yayyy!!
 
 ## How the game looks like:
-<img>Screen Shot 2026-12-20 at 9.45.12 PM.png</img>
+<img src="Screen Shot 2026-12-20 at 9.45.12 PM.png">
