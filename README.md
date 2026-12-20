@@ -18,6 +18,17 @@ im glad i made it this far!! 9 weeks of coding is a lot of work, and i didnt thi
 
 note: the biting itself code is a littleee buggy. so just bear with me here lol. 
 
+## How to play:
+
+1. download the zip file.
+2. extract it and play the game!!
+
+if your MacOS doesnt run the game, you know what to do boys:
+1. go to system preferences. 
+2. go to security and privacy.
+3. click the lock to make changes
+4. allow the game to run anyway. 
+
 # How i did it:
 
 this week, i made freaking diagrams for everything. 
@@ -38,18 +49,8 @@ coding is just a constant loop of writing a few lines of code, finding out that 
 at least thats how it feels like to me. 
 lol.
 
-## How to play:
-
-1. download the zip file.
-2. extract it and play the game!!
-
-if your MacOS doesnt run the game, you know what to do boys:
-1. go to system preferences. 
-2. go to security and privacy.
-3. click the lock to make changes
-4. allow the game to run anyway. 
-
 yayyy!!
 
 ## How the game looks like:
+
 <img src="Screen Shot 2026-12-20 at 9.45.12 PM.png" width="400">
