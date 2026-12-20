@@ -1,28 +1,16 @@
 {
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "type": "lua-local",
-      "request": "launch",
-      "name": "Debug",
-      "program": {
-        "command": "love"
-      },
-      "args": [
-        ".",
-        "debug"
-      ],
-    },
-    {
-      "type": "lua-local",
-      "request": "launch",
-      "name": "Release",
-      "program": {
-        "command": "love"
-      },
-      "args": [
-        ".",
-      ],
-    },
-  ]
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "lua-local",
+            "request": "launch",
+            "name": "Debug Love2D",
+            "program": {
+                "command": "/Applications/love.app/Contents/MacOS/love"
+            },
+            "args": [
+                "${workspaceFolder}"
+            ]
+        }
+    ]
 }

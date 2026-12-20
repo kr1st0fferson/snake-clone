@@ -1,3 +1,7 @@
+if os.getenv("LOCAL_LUA_DEBUGGER_VSCODE") == "1" then
+    require("lldebugger").start()
+end
+
 function love.load()
     winWidth = 500
     winHeight = 500
@@ -29,24 +33,25 @@ end
 
 function love.update(dt)
 
-    if love.keyboard.isDown("left") then
-        nextDirection = 'left'
-    end
-
-    value = shape[1].x
-    -- snake will face up
-    if love.keyboard.isDown("up") then
-        local timer2 = 0
-        timer2 = timer2 + dt
-        
-        if timer2 >= 0.15 then
-            timer2 = 0
-            table.remove(shape, 4)
-            table.insert(shape, 1, {x = value, y = shape[1].y - 1})
+    function love.keypressed(key)
+        if key == "right" then
+            nextDirection = 'right'
         end
 
-        nextDirection = ''
+        if key == "left" then
+            nextDirection = 'left'
+        end
+
+        if key == "up" then
+            nextDirection = 'up'
+        end
+
+        if key == "down" then
+            nextDirection = 'down'
+        end
     end
+
+    print(nextDirection)
 
     -- snake moves every 0.15 seconds.
     timer = timer + dt
