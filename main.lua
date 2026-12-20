@@ -27,8 +27,15 @@ function love.load()
         {x = 23, y = 20},
     }
 
+    -- apple
+    apple = {
+        {x = 10, y = 10}
+    }
+
     timer = 0
     Direction = ''
+
+
 end
 
 function love.update(dt)
@@ -50,8 +57,6 @@ function love.update(dt)
         if key == "down" then
             Direction = 'down'
         end
-
-        print(Direction)
     end
 
     -- snake moves every 0.15 seconds.
@@ -80,6 +85,15 @@ function love.update(dt)
 
        table.insert(snake, 1, {x = nextXposition, y = nextYposition})
        table.remove(snake)
+
+       if nextXposition == apple[1].x 
+       and nextYposition == apple[1].y then
+            apple[1].x = love.math.random(1, 25)
+            apple[1].y = love.math.random(1, 25)
+
+            print(apple[1].x)
+            print(apple[1].y)
+       end
     end
 
     -- resets
@@ -87,6 +101,7 @@ function love.update(dt)
         love.load()
     end
 
+    
 end
 
 function love.draw()
@@ -100,8 +115,8 @@ function love.draw()
     -- drawing grid
     for y= 1, rows do
         for x=1, cols do
-            love.graphics.setColor(0.2,0.2,0.2) -- grey
-            drawplease(x, y, "line")
+            love.graphics.setColor(0,0,0) -- black
+            drawplease(x, y, "fill")
         end
     end
 
@@ -113,22 +128,7 @@ function love.draw()
 
     -- apple
     love.graphics.setColor(1,0,0)   -- red
-    drawplease(10, 10, "fill")
-end
+    drawplease(apple[1].x, apple[1].y, "fill")
 
-function checkCollision(a, b)
-    local a_left = a.x
-    local a_right = a.x + a.width
-    local a_top = a.y
-    local a_bottom = a.y + a.height
-
-    local b_left = b.x
-    local b_right = b.x + b.width
-    local b_bottom = b.y + b.height
-    local b_top = b.y 
-
-    return  a_right > b_left
-        and a_left < b_right
-        and a_bottom > b_top
-        and a_top < b_bottom
+    
 end
