@@ -35,9 +35,8 @@ function love.load()
     }
 
     timer = 0
-    Direction = ''
+    Direction = 'left'
     score = 0
-    speed = 1
 end
 
 function love.update(dt)
@@ -74,7 +73,7 @@ function love.update(dt)
         local nextXposition = snake[1].x
 
         if Direction == "left" then
-            nextXposition = nextXposition - speed
+            nextXposition = nextXposition - 1
 
             -- if snakes head goes off screen
             if nextXposition < 0 then
@@ -83,7 +82,7 @@ function love.update(dt)
         end
 
         if Direction == "right" then
-            nextXposition = nextXposition + speed
+            nextXposition = nextXposition + 1
 
             if nextXposition > cols then
                 nextXposition = 1
@@ -91,7 +90,7 @@ function love.update(dt)
         end
 
         if Direction == "up" then
-            nextYposition = nextYposition - speed
+            nextYposition = nextYposition - 1
 
             if nextYposition < 0 then
                 nextYposition = rows
@@ -99,13 +98,15 @@ function love.update(dt)
         end
 
         if Direction == "down" then
-            nextYposition = nextYposition + speed
+            nextYposition = nextYposition + 1
 
             if nextYposition > rows then
                 nextYposition = 1
             end
         end
 
+        -- if snake bites itself, resets the game
+        -- theres a bug in this part of the code, havent figured it out how to fix it. 
         for i, segments in ipairs(snake) do
             if
             nextXposition == segments.x and
@@ -138,7 +139,6 @@ function love.update(dt)
         love.load()
     end
 
-    
 end
 
 function love.draw()
