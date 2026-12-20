@@ -20,7 +20,7 @@ function love.load()
     end
 
     -- array, represents the position of each block that makes up the snake
-    shape = {
+    snake = {
         {x = 20, y = 20},
         {x = 21, y = 20},
         {x = 22, y = 20},
@@ -59,8 +59,8 @@ function love.update(dt)
     if timer >= 0.15 then
         timer = 0
 
-        local nextYposition = shape[1].y
-        local nextXposition = shape[1].x
+        local nextYposition = snake[1].y
+        local nextXposition = snake[1].x
 
         if Direction == "left" then
             nextXposition = nextXposition - 1
@@ -78,8 +78,8 @@ function love.update(dt)
             nextYposition = nextYposition + 1
         end
 
-       table.insert(shape, 1, {x = nextXposition, y = nextYposition})
-       table.remove(shape)
+       table.insert(snake, 1, {x = nextXposition, y = nextYposition})
+       table.remove(snake)
     end
 
     -- resets
@@ -106,7 +106,7 @@ function love.draw()
     end
 
     -- for drawing snake
-    for i, segment in ipairs(shape) do
+    for i, segment in ipairs(snake) do
         love.graphics.setColor(0,1,0)
         drawplease(segment.x, segment.y, "fill")
     end
