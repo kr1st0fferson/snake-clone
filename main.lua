@@ -104,6 +104,16 @@ function love.update(dt)
        table.insert(snake, 1, {x = nextXposition, y = nextYposition})
        table.remove(snake)
 
+       for i, segment in ipairs(snake) do
+
+            if --[[ i ~= #segment ]]
+             nextXposition ==  segment.x
+            and nextYposition == segment.y 
+            then
+                love.load()
+            end
+       end
+
        -- if snake's head and the apple meet, changes the coordinates of the apple
        if nextXposition == apple[1].x 
        and nextYposition == apple[1].y then
@@ -115,6 +125,7 @@ function love.update(dt)
 
             score = score + 1
 
+            -- increases size of the snake
             table.insert(snake, 1, {x= nextXposition, y= nextYposition})
        end
 
