@@ -106,6 +106,14 @@ function love.update(dt)
             end
         end
 
+        for i, segments in ipairs(snake) do
+            if
+            nextXposition == segments.x and
+            nextYposition == segments.y then
+                love.load()
+            end
+        end
+
        table.insert(snake, 1, {x = nextXposition, y = nextYposition})
        table.remove(snake)
 
