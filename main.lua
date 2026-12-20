@@ -6,8 +6,8 @@ function love.load()
     winWidth = 500
     winHeight = 500
 
-    rows = 100
-    cols = 100
+    rows = 25
+    cols = 25
 
     grid= {}
 
@@ -135,8 +135,8 @@ function love.draw()
     -- drawing grid
     for y= 1, rows do
         for x=1, cols do
-            love.graphics.setColor(0,0,0) -- black
-            drawplease(x, y, "fill")
+            love.graphics.setColor(0.2,0.2,0.2) -- black
+            drawplease(x, y, "line")
         end
     end
 
