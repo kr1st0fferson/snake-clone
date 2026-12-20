@@ -10,7 +10,7 @@ Yayyy I'm very happy about it.
 
 This week went pretty smoothly actually. Coding felt a little less scary, even though I didn't have a guide or a source code to work with until the very end of my project. 
 
-9 weeks of coding is a lot of work, and I didnt think I was capable of making it this far! :D
+9 weeks of coding is a lot of work, and I didn't think I was capable of making it this far! :D
 
 ## How The Game Works:
 
@@ -18,14 +18,14 @@ This week went pretty smoothly actually. Coding felt a little less scary, even t
 + Eating the apple increases your score by 1. 
 + Snake biting itself resets the game
 
-NOTE: the biting itself code is a littleee buggy. so just bear with me here lol. 
+NOTE: the biting itself code is a littleee buggy. So just bear with me here lol. 
 
 ## How to Play:
 
 1. Download the zip file.
 2. Extract it and play the game!!
 
-Ff your MacOS doesnt run the game, you know what to do boys:
+If your MacOS doesnt run the game, you know what to do boys:
 1. Go to System Preferences. 
 2. Go to Security and Privacy.
 3. Click the lock to make changes
@@ -46,7 +46,7 @@ Drawing stuff out is very important.
 
 Being patient is very important, too. 
 
-Coding is just a constant loop of writing a few lines of code, figure out why it isnt correct, and going back and forth changing the code a bunch of time until its fixed. 
+Coding is just a constant loop of writing a few lines of code, figuring out why it isn't correct, and going back and forth changing the code a bunch of times until its fixed. 
 
 At least thats how it feels like to me. 
 lol.

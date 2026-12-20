@@ -37,8 +37,6 @@ function love.load()
     timer = 0
     Direction = 'left'
     score = 0
-
-    -- i dont know if i should add a speed variable or not. sighhhh
 end
 
 function love.update(dt)
