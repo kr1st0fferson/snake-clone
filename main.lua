@@ -50,6 +50,8 @@ function love.update(dt)
         if key == "down" then
             Direction = 'down'
         end
+
+        print(Direction)
     end
 
     -- snake moves every 0.15 seconds.
@@ -57,7 +59,14 @@ function love.update(dt)
     if timer >= 1 then
         timer = 0
 
-        
+        local nextYposition = shape[1].y
+        local nextXposition = shape[1].x
+
+        if Direction == "left" then
+            nextXposition = nextXposition - 1
+        end
+
+        shape[1].x = nextXposition
     end
 
     -- resets
