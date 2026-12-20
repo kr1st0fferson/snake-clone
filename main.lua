@@ -38,7 +38,7 @@ function love.load()
     Direction = 'left'
     score = 0
 
-    speed = 0.015
+    -- i dont know if i should add a speed variable or not. sighhhh
 end
 
 function love.update(dt)
@@ -67,8 +67,7 @@ function love.update(dt)
     end
 
     -- snake moves every 0.15 seconds.
-    timer = timer + speed
-    speed = speed + 0.000005
+    timer = timer + dt
     if timer >= 0.15 then
         timer = 0
 
