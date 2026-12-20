@@ -108,7 +108,7 @@ function love.update(dt)
         -- if snake bites itself, resets the game
         -- theres a bug in this part of the code, havent figured it out how to fix it. 
         for i, segments in ipairs(snake) do
-            if
+            if i ~= #segments and
             nextXposition == segments.x and
             nextYposition == segments.y then
                 love.load()

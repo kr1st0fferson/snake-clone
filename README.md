@@ -1,56 +1,57 @@
 # Snake Clone made using LÒVE
 
-## Intro:
+## Introduction:
 
-hi!! welcome to week 9 of coding 10 hours every week lol. 
-this week, i made a snake clone!! 
-and i was able to do it on time! yayyy im very happy about it. 
+Hi!! Welcome to week 9 of coding 10 hours every week lol. 
+This week, I made a snake clone!! 
+And I was able to do it on time! 
 
-this week went pretty smoothly actually. coding felt a little less scary, even tho i didnt have a guide or a source code to work with until the very end of my project. 
+Yayyy I'm very happy about it. 
 
-im glad i made it this far!! 9 weeks of coding is a lot of work, and i didnt think i was capable of doing this. 
+This week went pretty smoothly actually. Coding felt a little less scary, even though I didn't have a guide or a source code to work with until the very end of my project. 
 
-## How the game works:
+9 weeks of coding is a lot of work, and I didnt think I was capable of making it this far! :D
 
-+ use the arrow keys to move the snake.
-+ eating the apple increases your score by 1. 
-+ snake biting itself resets the game
+## How The Game Works:
 
-note: the biting itself code is a littleee buggy. so just bear with me here lol. 
++ Use the arrow keys to move the snake.
++ Eating the apple increases your score by 1. 
++ Snake biting itself resets the game
 
-## How to play:
+NOTE: the biting itself code is a littleee buggy. so just bear with me here lol. 
 
-1. download the zip file.
-2. extract it and play the game!!
+## How to Play:
 
-if your MacOS doesnt run the game, you know what to do boys:
-1. go to system preferences. 
-2. go to security and privacy.
-3. click the lock to make changes
-4. allow the game to run anyway. 
+1. Download the zip file.
+2. Extract it and play the game!!
 
-## How i did it:
+Ff your MacOS doesnt run the game, you know what to do boys:
+1. Go to System Preferences. 
+2. Go to Security and Privacy.
+3. Click the lock to make changes
+4. Allow the game to run anyway. 
 
-this week, i made freaking diagrams for everything. 
+## How I Made The Game:
 
-drawing stuff out actually really helped with figuring out the logic behind the game. 
+This week, I made freaking diagrams for everything. 
 
-for example, i figured out that the movement of the snake is basically just adding a new element on top of the array and removing the last element. 
+Drawing stuff out actually really helped with figuring out the logic behind the game. 
+
+For example, I figured out that the movement of the snake is basically just adding a new element on top of the array and removing the last element. 
 over and over again. 
 
-## What i learned:
+## What I Learned:
 
-drawing stuff out is very important. 
+Drawing stuff out is very important. 
 
-being patient is very important. 
+Being patient is very important, too. 
 
-coding is just a constant loop of writing a few lines of code, finding out that the code isnt correct, figure out why it isnt correct, and going back and forth changing the code a bunch of time until its fixed. 
+Coding is just a constant loop of writing a few lines of code, figure out why it isnt correct, and going back and forth changing the code a bunch of time until its fixed. 
 
-at least thats how it feels like to me. 
+At least thats how it feels like to me. 
 lol.
 
-yayyy!!
 
-## How the game looks like:
+## How The Game Looks Like:
 
 <img src="Screen Shot 2026-12-20 at 9.45.12 PM.png" width="400">
